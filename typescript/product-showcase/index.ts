@@ -111,3 +111,5 @@ electronics.addEventListener("click", () => showProducts("electronics"));
 
 const clothings = document.querySelector<HTMLButtonElement>("#clothing")!;
 clothings.addEventListener("click", () => showProducts("clothing"));
+
+document.addEventListener("DOMContentLoaded", () => showProducts());
