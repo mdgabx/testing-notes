@@ -15,7 +15,9 @@ interface Deck {
   cards: Card[];
 }
 
-
+const CDN_URL = "https://cdn.freecodecamp.org/curriculum/typescript/tarot-app";
+const defaultImg = new URL("default.svg", CDN_URL + "/");
+const LOCAL_DEFAULT_IMG = defaultImg;
 
 const getElement = <T extends HTMLElement>(selector: string): T => {
   const el = document.querySelector<T>(selector);
@@ -38,6 +40,12 @@ const renderCard = (drawingType: string, isReversed: boolean, shortName: string,
   <div>
     <h2>${drawingType}</h2>
     <figure class="card_container ${isReversed ? "reversed-card" : ""}" data-id="${shortName}">
+      <div class="img-loader"></div>
+      <img
+        src="${img ? `${CDN_URL}/${img}` : LOCAL_DEFAULT_IMG}"
+        class="card-img hidden"
+        onLoad=""
+      />
     </figure>
   </div>
 `;
