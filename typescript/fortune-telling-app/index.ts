@@ -15,6 +15,8 @@ interface Deck {
   cards: Card[];
 }
 
+
+
 const getElement = <T extends HTMLElement>(selector: string): T => {
   const el = document.querySelector<T>(selector);
   if (!el) throw new Error(`Element not found: ${selector}`);
@@ -27,3 +29,15 @@ const hideElements = (...elements: HTMLElement[]) =>
 const showElements = (...elements: HTMLElement[]) =>
   elements.forEach((el) => el.classList.remove("hidden"));
 
+const getRandomItem = <T,>(items: T[]): T => {
+  const index = Math.floor(Math.random() * items.length);
+  return items[index];
+};
+
+const renderCard = (drawingType: string, isReversed: boolean, shortName: string, img: string): string => `
+  <div>
+    <h2>${drawingType}</h2>
+    <figure class="card_container ${isReversed ? "reversed-card" : ""}" data-id="${shortName}">
+    </figure>
+  </div>
+`;
