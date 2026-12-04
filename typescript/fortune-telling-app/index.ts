@@ -44,8 +44,88 @@ const renderCard = (drawingType: string, isReversed: boolean, shortName: string,
       <img
         src="${img ? `${CDN_URL}/${img}` : LOCAL_DEFAULT_IMG}"
         class="card-img hidden"
-        onLoad=""
+        onload="this.classList.remove('hidden');this.previousElementSibling.style.display='none';"
+        onerror="
+          if (!this.dataset.failed) {
+            this.dataset.failed = '1';
+            this.src='${LOCAL_DEFAULT_IMG}';
+          } else {
+            this.classList.remove('hidden');
+            this.previousElementSibling.style.display='none';
+          }
+        "
       />
     </figure>
   </div>
 `;
+
+enum DrawingType {
+  Past = "past",
+  Present = "present",
+  Future = "future",
+}
+
+class Game {
+  cards: Card[] = [];
+  
+  private elements: {
+    singleCardBtn: HTMLElement;
+    singleCard: HTMLElement;
+    multipleCardsBtn: HTMLElement;
+    multipleCard: HTMLElement;
+    title: HTMLElement;
+    newReadingBtn: HTMLElement;
+    fortuneContainer: HTMLElement;
+    fortuneDescription: HTMLElement;
+    headerTitle: HTMLElement;
+    subTitle: HTMLElement;
+    cardTitle: HTMLElement;
+    description: HTMLElement;
+    text: HTMLElement;
+  }
+  
+  constructor() {
+    this.elements = {
+      singleCardBtn: getElement("#btn-single-card"),
+      singleCard: getElement(".single_card"),
+      multipleCardsBtn: getElement("#btn-multiple-cards"),
+      multipleCard: getElement(".multiple_card"),
+      title: getElement(".title"),
+      newReadingBtn: getElement(".btn_reveal"),
+      fortuneContainer: getElement(".fortune_container"),
+      fortuneDescription: getElement(".fortune_description"),
+      headerTitle: getElement(".header_title"),
+      subTitle: getElement(".sub_title"),
+      cardTitle: getElement(".desc_title"),
+      description: getElement(".description"),
+      text: getElement(".text"),
+    }
+    
+    this.fetchCardsData();
+    this.initializeEventListeners();
+  }
+  
+  private async fetchCardsData() {
+    try {
+      const response = await fetch(`${CDN_URL}/card_data.json`);
+      const data: Deck = await response.json();
+      this.cards = data.cards;
+    } catch (error) {
+      console.error("Error fetching cards:", error);
+    }
+  }
+  
+  private initializeEventListeners(): void {
+    this.elements.singleCardBtn.addEventListener("click", () =>
+      this.singleCardSelected(),
+    );
+    this.elements.multipleCardsBtn.addEventListener("click", () =>
+      this.multipleCardSelected(),
+    );
+    this.elements.newReadingBtn.addEventListener("click", () =>
+      this.newReading(),
+    );
+    
+       
+  }
+}
