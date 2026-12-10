@@ -1,0 +1,96 @@
+:root {
+    /* Background Colors */
+    --bg-main: #0b0f1a;
+    --bg-card: #131622;
+    --bg-secondary: #232633;
+
+    /* Text Colors */
+    --text-primary: #f7e580;
+    --text-muted: #b8a880;
+    --text-dark: #0b0f1a;
+
+    /* Border Colors */
+    --border-main: #2a2d3a;
+    --border-input: #232633;
+
+    /* Accent Colors */
+    --accent-primary: #8080ff;
+    --accent-secondary: #b8a866;
+    --accent-mystic: #bf80ff;
+    --accent-light-cosmic: #b3b3ff;
+    --accent-light-gold: #f2d966;
+
+    /* Interactive Colors */
+    --focus-ring: #8080ff;
+    --destructive: #e53e3e;
+
+    /* Gradient Colors */
+    --gradient-cosmic-from: #8080ff;
+    --gradient-cosmic-to: #bf80ff;
+    --gradient-gold-from: #b8a866;
+    --gradient-gold-to: #f2d966;
+    --gradient-card-from: #131622;
+    --gradient-card-to: #1a1e2e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    color: var(--text-primary);
+    text-align: center;
+    min-height: 100vh;
+    background-image: linear-gradient(135deg,
+            #064e3b,
+            #0f766e,
+            #020617);
+    font-family:
+        ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+        "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.container {
+    border: 1px solid var(--border-main);
+    background-color: var(--bg-secondary);
+    width: 90vw;
+    margin: 0 auto;
+    margin-top: 1.2rem;
+    color: var(--text-primary);
+    border-radius: 20px;
+    padding: 2em 3em;
+}
+
+
+#flashcard {
+    min-height: 10rem;
+    background-color: var(--bg-card);
+    margin: 2rem 0;
+}
+
+#current-card {
+    position: relative;
+    width: 100%;
+    min-height: 10rem;
+    border-radius: 20px;
+}
+
+.card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.5rem;
+    border-radius: 20px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 50vw;
+    }
+}
