@@ -1,36 +1,30 @@
 :root {
-    /* Background Colors */
-    --bg-main: #0b0f1a;
-    --bg-card: #131622;
-    --bg-secondary: #232633;
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-secondary: #334155;
 
-    /* Text Colors */
-    --text-primary: #f7e580;
-    --text-muted: #b8a880;
-    --text-dark: #0b0f1a;
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dark: #0f172a;
 
-    /* Border Colors */
-    --border-main: #2a2d3a;
-    --border-input: #232633;
+  --border-main: #334155;
+  --border-input: #475569;
 
-    /* Accent Colors */
-    --accent-primary: #8080ff;
-    --accent-secondary: #b8a866;
-    --accent-mystic: #bf80ff;
-    --accent-light-cosmic: #b3b3ff;
-    --accent-light-gold: #f2d966;
+  --accent-primary: #6366f1;
+  --accent-secondary: #fbbf24;
+  --accent-mystic: #8b5cf6;
+  --accent-light-cosmic: #a5b4fc;
+  --accent-light-gold: #fde68a;
 
-    /* Interactive Colors */
-    --focus-ring: #8080ff;
-    --destructive: #e53e3e;
+  --focus-ring: #6366f1;
+  --destructive: #ef4444;
 
-    /* Gradient Colors */
-    --gradient-cosmic-from: #8080ff;
-    --gradient-cosmic-to: #bf80ff;
-    --gradient-gold-from: #b8a866;
-    --gradient-gold-to: #f2d966;
-    --gradient-card-from: #131622;
-    --gradient-card-to: #1a1e2e;
+  --button-primary: #6366f1;
+
+  --gradient-cosmic-from: #6366f1;
+  --gradient-cosmic-to: #8b5cf6;
+  --gradient-gold-from: #f59e0b;
+  --gradient-gold-to: #fde68a;
 }
 
 * {
@@ -63,9 +57,13 @@ body {
     padding: 2em 3em;
 }
 
+h1 {
+    font-size: 40px;
+}
+
 
 #flashcard {
-    min-height: 10rem;
+    min-height: 12rem;
     background-color: var(--bg-card);
     margin: 2rem 0;
 }
@@ -89,8 +87,58 @@ body {
     border-radius: 20px;
 }
 
+.section {
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.4em;
+    margin: 1em auto;
+}
+
+.btn {
+    border: none;
+    background-color: var(--button-primary);
+    width: 100%;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.create-card {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+
+.create-card textarea {
+    width: 100%;
+    background-color: var(--bg-card);
+    margin: 1em 0;
+    color: #fff;
+}
+
+.btn:hover {
+    background-color: var(--accent-mystic);
+}
+
+
+hr {
+    width: 100%;
+}
+
+.flashquiz-controls .section:last-of-type .btn {
+  margin-bottom: 2rem;
+}
+
+
 @media (min-width: 768px) {
     .container {
-        max-width: 50vw;
+        max-width: 70vw;
     }
 }
+
