@@ -1,30 +1,30 @@
 :root {
-  --bg-main: #0f172a;
-  --bg-card: #1e293b;
-  --bg-secondary: #334155;
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-secondary: #334155;
 
-  --text-primary: #f8fafc;
-  --text-muted: #cbd5e1;
-  --text-dark: #0f172a;
+    --text-primary: #f8fafc;
+    --text-muted: #cbd5e1;
+    --text-dark: #0f172a;
 
-  --border-main: #334155;
-  --border-input: #475569;
+    --border-main: #334155;
+    --border-input: #475569;
 
-  --accent-primary: #6366f1;
-  --accent-secondary: #fbbf24;
-  --accent-mystic: #8b5cf6;
-  --accent-light-cosmic: #a5b4fc;
-  --accent-light-gold: #fde68a;
+    --accent-primary: #6366f1;
+    --accent-secondary: #fbbf24;
+    --accent-mystic: #8b5cf6;
+    --accent-light-cosmic: #a5b4fc;
+    --accent-light-gold: #fde68a;
 
-  --focus-ring: #6366f1;
-  --destructive: #ef4444;
+    --focus-ring: #6366f1;
+    --destructive: #ef4444;
 
-  --button-primary: #6366f1;
+    --button-primary: #6366f1;
 
-  --gradient-cosmic-from: #6366f1;
-  --gradient-cosmic-to: #8b5cf6;
-  --gradient-gold-from: #f59e0b;
-  --gradient-gold-to: #fde68a;
+    --gradient-cosmic-from: #6366f1;
+    --gradient-cosmic-to: #8b5cf6;
+    --gradient-gold-from: #f59e0b;
+    --gradient-gold-to: #fde68a;
 }
 
 * {
@@ -53,26 +53,27 @@ body {
     margin: 0 auto;
     margin-top: 1.2rem;
     color: var(--text-primary);
-    border-radius: 20px;
-    padding: 2em 3em;
+    border-radius: 15px;
+    padding: 1rem 2em;
 }
 
 h1 {
     font-size: 40px;
 }
 
-
 #flashcard {
-    min-height: 12rem;
-    background-color: var(--bg-card);
+    height: 16rem;   
     margin: 2rem 0;
+    perspective: 1000px;
+    height: 15rem;
 }
 
 #current-card {
     position: relative;
     width: 100%;
-    min-height: 10rem;
-    border-radius: 20px;
+    height: 100%;   
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
 }
 
 .card {
@@ -84,7 +85,17 @@ h1 {
     text-align: center;
     padding: 1rem;
     font-size: 1.5rem;
-    border-radius: 20px;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    background-color: var(--bg-card);
+}
+
+.back-card {
+    transform: rotateY(180deg);
+}
+
+#flashcard.flipped #current-card {
+    transform: rotateY(180deg);
 }
 
 .section {
@@ -133,13 +144,12 @@ hr {
 }
 
 .flashquiz-controls .section:last-of-type .btn {
-  margin-bottom: 2rem;
+    margin-bottom: 2rem;
 }
 
 
 @media (min-width: 768px) {
     .container {
-        max-width: 70vw;
+        max-width: 50vw;
     }
 }
-
