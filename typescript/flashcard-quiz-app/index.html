@@ -26,24 +26,25 @@
       </div>
       <div class="section">
         <h2>All Cards</h2>
-        <button type="button" class="btn">What is the capital ...</button>
+        <div class="cards-list" id="cards-list"></div>
         <hr />
       </div>
-      <div class="section">
+      <form class="section" id="entry-form">
         <h2>Add a New Card</h2>
         <div class="create-card">
           <label>Front: </label>
-          <textarea rows="8" cols="10"></textarea>
+          <textarea rows="6" cols="10" id="front-text"></textarea>
           <label>Back: </label>
-          <textarea rows="8" cols="10"></textarea>
+          <textarea rows="6" cols="10" id="back-text"></textarea>
         </div>
+        <div class="error" id="error-message"></div>
 
-        <button type="button" class="btn">Save new flash card</button>
-      </div>
+        <button type="submit" class="btn">Save new flash card</button>
+      </form>
     </div>
   </div>
   <!-- <script src="index.ts"></script> -->
-<script src="index.js"></script>
+  <script src="index.js"></script>
 </body>
 
 </html>

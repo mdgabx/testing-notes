@@ -21,10 +21,9 @@
 
     --button-primary: #6366f1;
 
-    --gradient-cosmic-from: #6366f1;
-    --gradient-cosmic-to: #8b5cf6;
-    --gradient-gold-from: #f59e0b;
-    --gradient-gold-to: #fde68a;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -37,43 +36,52 @@ body {
     color: var(--text-primary);
     text-align: center;
     min-height: 100vh;
-    background-image: linear-gradient(135deg,
-            #064e3b,
-            #0f766e,
-            #020617);
-    font-family:
-        ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-        "Segoe UI Symbol", "Noto Color Emoji";
+    padding: 1rem 0 3rem;
+    background-image: linear-gradient(135deg, #064e3b, #0f766e, #020617);
+    background-attachment: fixed;
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    line-height: 1.5;
 }
 
+/* ---------- Layout ---------- */
+
 .container {
-    border: 1px solid var(--border-main);
+    width: min(90vw, 720px);
+    margin: 1.2rem auto 0;
+    padding: 1.5rem 2rem;
     background-color: var(--bg-secondary);
-    width: 90vw;
-    margin: 0 auto;
-    margin-top: 1.2rem;
+    border: 1px solid var(--border-main);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
     color: var(--text-primary);
-    border-radius: 15px;
-    padding: 1rem 2em;
 }
 
 h1 {
-    font-size: 40px;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    letter-spacing: 0.02em;
 }
 
+h2 {
+    font-size: 1.25rem;
+    color: var(--accent-light-cosmic);
+}
+
+/* ---------- Flip card ---------- */
+
 #flashcard {
-    height: 16rem;   
+    height: 15rem;
     margin: 2rem 0;
     perspective: 1000px;
-    height: 15rem;
+    cursor: pointer;
 }
 
 #current-card {
     position: relative;
     width: 100%;
-    height: 100%;   
+    height: 100%;
     transform-style: preserve-3d;
-    transition: transform 0.6s;
+    transition: transform 0.6s ease;
 }
 
 .card {
@@ -82,74 +90,145 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 1rem;
+    padding: 1.5rem;
+    overflow-y: auto;
     font-size: 1.5rem;
-    border-radius: 15px;
-    backface-visibility: hidden;
+    text-align: center;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-input);
     background-color: var(--bg-card);
+    box-shadow: var(--shadow-lg);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.front-card {
+    transform: rotateY(0deg);
 }
 
 .back-card {
     transform: rotateY(180deg);
+    background-color: #27324a;
+    color: var(--accent-light-gold);
 }
 
 #flashcard.flipped #current-card {
     transform: rotateY(180deg);
 }
 
-.section {
-    display: flex;
-    align-items: start;
-    justify-content: center;
-    flex-direction: column;
-    gap: 1.4em;
-    margin: 1em auto;
+#flashcard:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+    border-radius: var(--radius-lg);
 }
 
-.btn {
-    border: none;
-    background-color: var(--button-primary);
-    width: 100%;
-    color: #fff;
-    font-weight: 800;
-    font-size: 16px;
-    padding: 12px 15px;
-    border-radius: 8px;
-    cursor: pointer;
+/* ---------- Sections and forms ---------- */
+
+.section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.2em;
+    margin: 1em auto;
 }
 
 .create-card {
     width: 100%;
     text-align: left;
-    margin-bottom: 2rem;
 }
 
+.create-card label {
+    font-weight: 600;
+    color: var(--text-muted);
+}
 
 .create-card textarea {
+    display: block;
     width: 100%;
-    background-color: var(--bg-card);
-    margin: 1em 0;
-    color: #fff;
+    margin: 0.5em 0 1em;
     padding: 12px 15px;
+    font: inherit;
+    color: #fff;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius-sm);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-card textarea:focus {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
+
+.cards-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.error {
+    margin: 1.2rem auto;
+    color: var(--destructive);
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--border-input);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: var(--button-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn:hover {
     background-color: var(--accent-mystic);
 }
 
+.btn:active {
+    transform: translateY(1px);
+}
 
-hr {
-    width: 100%;
+.btn:focus-visible {
+    outline: 3px solid var(--accent-light-cosmic);
+    outline-offset: 2px;
 }
 
 .flashquiz-controls .section:last-of-type .btn {
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
+/* ---------- Responsive and accessibility ---------- */
 
-@media (min-width: 768px) {
+@media (max-width: 480px) {
     .container {
-        max-width: 50vw;
+        padding: 1rem 1.1rem;
+    }
+
+    .card {
+        font-size: 1.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #current-card {
+        transition: none;
     }
 }
