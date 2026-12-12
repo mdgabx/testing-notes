@@ -1,9 +1,6 @@
 "use strict";
-// const defaultValue: FlashCard = {
-//   questionText: "Hello",
-//   questionAnswer: "World"
-// }
 let currentCards = [];
+let selectedIndex;
 const flashcardEl = document.querySelector("#flashcard");
 const questionCard = document.querySelector(".front-card");
 const answerCard = document.querySelector(".back-card");
@@ -11,6 +8,7 @@ const entryForm = document.getElementById("entry-form");
 const errorMsg = document.getElementById("error-message");
 const frontTextArea = document.getElementById("front-text");
 const backTextArea = document.getElementById("back-text");
+const cardsList = document.getElementById("cards-list");
 flashcardEl.addEventListener("click", () => {
     flashcardEl.classList.toggle("flipped");
 });
@@ -32,14 +30,38 @@ entryForm.addEventListener("submit", (e) => {
         questionAnswer: backTextArea.value
     });
     resetForm();
-    generateCardList(currentCards); // generate card list;
-    // set the flashcard from the latest push task;
-    questionCard.textContent = currentCards[currentCards.length - 1].questionText;
-    answerCard.textContent = currentCards[currentCards.length - 1].questionAnswer;
+    selectedCard(currentCards.length - 1); // set the flashcard from the latest push task;
 });
 const generateCardList = (cards) => {
-    const cardsList = document.getElementById("cards-list");
-    cardsList.innerHTML = cards.map((card) => (`<button type="button" class="btn">${card.questionText}</button>`)).join("");
+    cardsList.innerHTML = "";
+    cards.forEach((card, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn card-item";
+        button.dataset.index = String(index);
+        button.innerHTML = card.questionText;
+        if (index === selectedIndex) {
+            button.classList.add("selected");
+        }
+        cardsList.appendChild(button);
+    });
+};
+const selectedCard = (index) => {
+    selectedIndex = index;
+    generateCardList(currentCards);
+};
+// handles selected card from card list 
+cardsList.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement))
+        return;
+    const button = target.closest(".card-item");
+    if (!button)
+        return;
+    selectedCard(Number(button.dataset.index));
+});
+// generate flash depends on the selected card
+const generateFlashCard = () => {
 };
 const resetForm = () => {
     errorMsg.innerText = "";

@@ -215,6 +215,22 @@ hr {
     margin-bottom: 1rem;
 }
 
+.card-item {
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.btn.selected {
+    background-color: var(--accent-secondary);
+    color: var(--text-dark);
+}
+
+.btn.selected:hover {
+    background-color: var(--accent-light-gold);
+}
+
 /* ---------- Responsive and accessibility ---------- */
 
 @media (max-width: 480px) {

@@ -3,12 +3,8 @@ interface FlashCard {
   questionAnswer: string;
 }
 
-// const defaultValue: FlashCard = {
-//   questionText: "Hello",
-//   questionAnswer: "World"
-// }
-
 let currentCards: FlashCard[] = [];
+let selectedIndex: Number | string;
 
 const flashcardEl = document.querySelector("#flashcard") as HTMLElement;
 const questionCard = document.querySelector(".front-card") as HTMLElement;
@@ -17,6 +13,7 @@ const entryForm = document.getElementById("entry-form") as HTMLFormElement;
 const errorMsg = document.getElementById("error-message") as HTMLElement;
 const frontTextArea = document.getElementById("front-text") as HTMLTextAreaElement;
 const backTextArea = document.getElementById("back-text") as HTMLTextAreaElement;
+const cardsList = document.getElementById("cards-list") as HTMLElement;
 
 flashcardEl.addEventListener("click", () => {
   flashcardEl.classList.toggle("flipped");
@@ -40,24 +37,54 @@ entryForm.addEventListener("submit", (e) => {
   }
 
   currentCards.push({
-     questionText: frontTextArea.value,
-     questionAnswer: backTextArea.value
+    questionText: frontTextArea.value,
+    questionAnswer: backTextArea.value
   });
 
   resetForm();
-  generateCardList(currentCards); // generate card list;
-
-  // set the flashcard from the latest push task;
-  questionCard.textContent = currentCards[currentCards.length - 1].questionText;
-  answerCard.textContent = currentCards[currentCards.length - 1].questionAnswer;
+  selectedCard(currentCards.length - 1);   // set the flashcard from the latest push task;
 })
 
-const generateCardList = (cards: FlashCard[]) => {
-    const cardsList = document.getElementById("cards-list") as HTMLElement;
 
-    cardsList.innerHTML = cards.map((card) => (
-      `<button type="button" class="btn">${card.questionText}</button>`
-    )).join("");
+const generateCardList = (cards: FlashCard[]) => {
+  cardsList.innerHTML = ""
+
+  cards.forEach((card, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn card-item";
+    button.dataset.index = String(index);
+    button.innerHTML = card.questionText;
+
+    if (index === selectedIndex) {
+      button.classList.add("selected");
+    }
+
+    cardsList.appendChild(button);
+  })
+}
+
+const selectedCard = (index: Number) => {
+  selectedIndex = index;
+  generateCardList(currentCards);
+}
+
+
+// handles selected card from card list 
+cardsList.addEventListener("click", (e) => {
+  const target = e.target;
+
+  if (!(target instanceof HTMLElement)) return;
+
+  const button = target.closest<HTMLButtonElement>(".card-item");
+  if (!button) return;
+
+  selectedCard(Number(button.dataset.index));
+})
+
+// generate flash depends on the selected card
+const generateFlashCard = () => {
+
 }
 
 const resetForm = () => {
